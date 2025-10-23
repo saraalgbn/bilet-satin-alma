@@ -1,0 +1,11 @@
+services:
+  bus-ticket-app:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - ./database:/var/www/html/database
+      - ./tickets:/var/www/html/tickets
+    environment:
+      - APACHE_DOCUMENT_ROOT=/var/www/html/public
+    restart: unless-stopped
